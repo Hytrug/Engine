@@ -1,6 +1,10 @@
 add_library(SDLGameEngine STATIC
+    include/engine/Engine.h
     include/engine/Game.h
+    src/Engine.cpp
     src/EntryPoint.cpp
+    src/Platform.cpp
+    src/Platform.h
 )
 
 target_include_directories(SDLGameEngine

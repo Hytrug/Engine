@@ -22,13 +22,27 @@ public:
 class Window
 {
 public:
-	Window(const std : string & title, int width, int height);
+	Window(const std::string& title, int width, int height);
 	~Window();
 	Window(const Window&) = delete;
 	Window& operator=(const Window&) = delete;
 
-	SDL_Widow* get() const { return window; }
+	SDL_Window* get() const { return window; }
 
 private:
 	SDL_Window* window{ nullptr };
+};
+
+class GLContext
+{
+public:
+	GLContext(const Window& window, bool vsync);
+	~GLContext();
+	GLContext& operator=(const GLContext&) = delete;
+
+	void swapBuffers() const;
+
+private:
+	SDL_Window* window;
+	SDL_GLContext context{ nullptr };
 };

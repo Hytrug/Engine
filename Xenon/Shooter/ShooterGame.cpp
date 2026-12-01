@@ -5,6 +5,11 @@ namespace
 {
 	class ShooterGame : public Game
 	{
+	public:
+		EngineConfig config() const override
+		{
+			return EngineConfig{ .title = "Xenon Clone", .width = 800, .height = 600 };
+		}
 	};
 }
 

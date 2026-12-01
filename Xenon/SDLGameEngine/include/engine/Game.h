@@ -2,11 +2,17 @@
 #pragma once
 
 #include <memory>
+#include "engine/Engine.h"
 
 class Game
 {
 public:
 	virtual ~Game() = default;
+
+	virtual EngineConfig config() const 
+	{
+		return {};
+	}
 };
 
 //Delarada pela engine e definida pelo o jogo.
