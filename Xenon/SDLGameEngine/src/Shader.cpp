@@ -1,5 +1,7 @@
 #include "Shader.h"
-#include "Plataform.h"
+
+#include <glm/gtc/type_ptr.hpp>
+#include "Platform.h"
 
 namespace
 {
@@ -21,7 +23,7 @@ namespace
 				char log[1024];
 				glGetShaderInfoLog(shader, sizeof(log), nullptr, log);
 				glDeleteShader(shader);
-				throw InitError(std::string(typedef == GL_VERTEX_SHADER ? "Vertex" : "Fragment") + " shader compilation failed:\n" + log);
+				throw InitError(std::string(type == GL_VERTEX_SHADER ? "Vertex" : "Fragment") + " shader compilation failed:\n" + log);
 			}
 		}
 
@@ -39,7 +41,7 @@ namespace
 Shader::Shader(const std::string& vertexSource, const std::string& fragmentSource)
 {
 	const ShaderStage vertex{ GL_VERTEX_SHADER, vertexSource };
-	const ShaderStage fragment{ GL_FRAGMET_SHADER, fragmentSource };
+	const ShaderStage fragment{ GL_FRAGMENT_SHADER, fragmentSource };
 
 	program = glCreateProgram();
 	glAttachShader(program, vertex.id());
@@ -65,4 +67,10 @@ Shader::~Shader()
 void Shader::use() const
 {
 	glUseProgram(program);
+}
+
+void Shader::setMat4(const std::string& name, const glm::mat4& value) const
+{
+	const GLint location = glGetUniformLocation(program, name.c_str());
+	glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(value));
 }

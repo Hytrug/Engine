@@ -3,8 +3,12 @@ add_library(SDLGameEngine STATIC
     include/engine/Game.h
     src/Engine.cpp
     src/EntryPoint.cpp
+    src/Mesh.cpp
+    src/Mesh.h
     src/Platform.cpp
     src/Platform.h
+    src/Shader.cpp
+    src/Shader.h
 )
 
 target_include_directories(SDLGameEngine
