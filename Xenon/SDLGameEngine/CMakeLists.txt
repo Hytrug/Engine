@@ -9,6 +9,9 @@ add_library(SDLGameEngine STATIC
     src/Platform.h
     src/Shader.cpp
     src/Shader.h
+    src/SpriteSheet.h
+    src/Texture.cpp
+    src/Texture.h
 )
 
 target_include_directories(SDLGameEngine

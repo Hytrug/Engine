@@ -6,7 +6,7 @@
 class Mesh
 {
 public:
-	Mesh(const std::vector<float>& positions, const std::vector<unsigned int>& indices);
+	Mesh(const std::vector<float>& vertices, const std::vector<unsigned int>& indices);
 	~Mesh();
 	Mesh(const Mesh&) = delete;
 	Mesh& operator=(const Mesh&) = delete;

@@ -74,3 +74,13 @@ void Shader::setMat4(const std::string& name, const glm::mat4& value) const
 	const GLint location = glGetUniformLocation(program, name.c_str());
 	glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(value));
 }
+
+void Shader::setVec4(const std::string& name, const glm::vec4& value) const
+{
+	glUniform4f(glGetUniformLocation(program, name.c_str()), value.x, value.y, value.z, value.w);
+}
+
+void Shader::setInt(const std::string& name, int value) const
+{
+	glUniform1i(glGetUniformLocation(program, name.c_str()), value);
+}
